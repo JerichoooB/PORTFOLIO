@@ -2,6 +2,9 @@ import { Reveal } from "./Reveal";
 import { ShieldCheck, Terminal, Cpu, Database } from "lucide-react";
 import "../styles/AboutSection.css";
 import { HangingBadge } from "./HangingBadge";
+import DecryptedText from "./reactbits/DecryptedText";
+import SplitText from "./reactbits/SplitText";
+import SpotlightCard from "./reactbits/SpotlightCard";
 
 export const AboutSection = ({ aboutRef }) => {
   const stats = [
@@ -13,7 +16,7 @@ export const AboutSection = ({ aboutRef }) => {
 
   return (
     <div ref={aboutRef} className="about-container flex flex-col justify-center">
-      <Reveal className="section-heading"><div><p className="section-kicker">01 / A LITTLE ABOUT ME</p><h2>The person behind the code.</h2></div><p>Developer by practice.<br />Curious by nature.</p></Reveal>
+      <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="01 / A LITTLE ABOUT ME" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2><SplitText tag="span" text="The person behind the code." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div><p>Developer by practice.<br />Curious by nature.</p></Reveal>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
         
@@ -24,7 +27,7 @@ export const AboutSection = ({ aboutRef }) => {
         {/* Bio & Details Column */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           <Reveal
-            className="rounded-2xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl relative overflow-hidden group shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+            className="about-bio rounded-2xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl relative overflow-hidden group shadow-[0_0_30px_rgba(0,0,0,0.5)]"
           >
             <h3 className="mb-4 font-display text-2xl font-bold text-white tracking-tight">
               Always building. Always learning.
@@ -38,11 +41,16 @@ I also have a growing interest in cybersecurity, where I explore penetration tes
           </Reveal>
 
           {/* Stats / Metrics Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="about-stats grid grid-cols-1 sm:grid-cols-2 gap-4">
             {stats.map((stat, index) => (
-              <Reveal key={stat.label} delay={index * 0.065} lift
-                className="rounded-xl border border-white/10 bg-slate-900/40 p-5 backdrop-blur-md flex flex-col justify-between transition-colors shadow-lg"
-              >
+              <Reveal key={stat.label} delay={index * 0.065} lift className="h-full">
+                <SpotlightCard
+                  spotlightColor={index % 2 ? "#b5a4cf" : "#99e4cc"}
+                  intensity={0.22}
+                  spotlightSize={200}
+                  className="h-full backdrop-blur-md flex flex-col justify-between shadow-lg"
+                  style={{ padding: "1.25rem", borderRadius: "1rem", "--spotlight-card-surface": "#111b2555", "--spotlight-card-border": "rgba(255, 255, 255, 0.1)", "--spotlight-card-shadow": "none" }}
+                >
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5">
                   {stat.icon}
                 </div>
@@ -54,6 +62,7 @@ I also have a growing interest in cybersecurity, where I explore penetration tes
                     {stat.value}
                   </span>
                 </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>

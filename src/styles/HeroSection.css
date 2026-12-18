@@ -1,7 +1,7 @@
 .hero { font-family:"Outfit",Arial,sans-serif; position:relative; display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:64px; min-height:calc(100svh - 96px); padding:76px 0 105px; }
 .hero-eyebrow,.hero-stack-label,.hero-code-label,.hero-coordinate,.hero-scroll {font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.7px;}
 .hero-eyebrow {display:flex;align-items:center;gap:10px;color:#9caebd;margin-bottom:30px;}
-.hero-eyebrow>span {width:6px;height:6px;background:#75e8d7;border-radius:50%;box-shadow:0 0 14px #75e8d760;flex-shrink:0;}
+.hero-eyebrow>span:first-child {width:6px;height:6px;background:#75e8d7;border-radius:50%;box-shadow:0 0 14px #75e8d760;flex-shrink:0;}
 .hero-intro {color:#e2e8f0;font-size:18px;margin-bottom:18px;}.hero-intro>span {color:#8d9bad;}
 .hero h1 {font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(42px,4.6vw,66px);letter-spacing:-3px;line-height:1.08;color:#f0f5fa;}
 .hero h1>span {background:linear-gradient(110deg,#8af0dd 5%,#6bc9e9 55%,#b8a1f3);background-clip:text;color:transparent;}

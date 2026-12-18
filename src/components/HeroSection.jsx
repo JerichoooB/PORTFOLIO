@@ -1,19 +1,21 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowDown, Terminal, ShieldCheck, Code2 } from "lucide-react";
 import "../styles/HeroSection.css";
+import DecryptedText from "./reactbits/DecryptedText";
+import Magnet from "./reactbits/Magnet";
 
 export function HeroSection({ skills, onProjects, onContact, onTerminal }) {
   const reducedMotion = useReducedMotion();
   return (
     <section className="hero" aria-labelledby="hero-title">
       <motion.div className="hero-copy" initial={reducedMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-        <p className="hero-eyebrow"><span /> THE INTERSECTION OF CODE & CURIOSITY</p>
+        <p className="hero-eyebrow"><span /> <DecryptedText text="THE INTERSECTION OF CODE & CURIOSITY" animateOn="view" sequential speed={35} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p>
         <p className="hero-intro">Hey, I’m Jericho <span>— aka Riri.</span></p>
         <h1 id="hero-title">Thoughtful code.<br /><span>Stronger digital<br />experiences.</span></h1>
         <p className="hero-description">Full-stack developer. Security enthusiast. I turn ideas into intuitive web applications, with a curious mind and security in the details.</p>
         <div className="hero-actions">
-          <button className="hero-primary" onClick={onProjects}>Explore my work <ArrowRight size={18} /></button>
-          <button className="hero-secondary" onClick={onContact}>Let’s talk <ArrowRight size={17} /></button>
+          <Magnet padding={50} magnetStrength={5}><button className="hero-primary" onClick={onProjects}>Explore my work <ArrowRight size={18} /></button></Magnet>
+          <Magnet padding={50} magnetStrength={5}><button className="hero-secondary" onClick={onContact}>Let’s talk <ArrowRight size={17} /></button></Magnet>
         </div>
         <div className="hero-stack"><span className="hero-stack-label">MY TOOLKIT</span><div>{skills.map(skill => <span className="hero-tech" key={skill.name}>{skill.icon}{skill.name}</span>)}</div></div>
       </motion.div>
