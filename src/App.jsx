@@ -17,6 +17,24 @@ import { playClickSfx, playHoverSfx, setMuted } from "./utils/soundEffects";
 
 import "./styles/App.css";
 
+const INTRO_SEEN_KEY = "riri-intro-seen";
+
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+  } catch {
+    // Storage can be unavailable (e.g. strict privacy modes); the intro just plays again.
+  }
+}
+
 function MatrixRainToggle({ active, onToggle }) {
   return <button type="button" role="switch" aria-checked={active} aria-label="Matrix rain" title={`Turn Matrix rain ${active ? 'off' : 'on'}`} className="matrix-rain-toggle" onClick={onToggle}>
     <span>Matrix rain</span><span className="matrix-toggle-state" aria-hidden="true">{active ? 'On' : 'Off'}</span><span className="matrix-toggle-track" aria-hidden="true"><span /></span>
@@ -25,7 +43,7 @@ function MatrixRainToggle({ active, onToggle }) {
 
 export default function App() {
   const reducedMotion = useReducedMotion();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !hasSeenIntro());
   const [progress, setProgress] = useState(loading ? 0 : 100);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -102,6 +120,7 @@ export default function App() {
   }, []);
 
   const finishIntro = () => {
+    markIntroSeen();
     setLoading(false);
   };
 
@@ -115,7 +134,7 @@ export default function App() {
       setProgress(Math.min(100, Math.round((elapsed / duration) * 100)));
       if (elapsed < duration) frame = requestAnimationFrame(update);
       else {
-        setLoading(false);
+        finishIntro();
       }
     };
     frame = requestAnimationFrame(update);
@@ -138,14 +157,14 @@ export default function App() {
       title: "Portfolio 1.0", 
       desc: "High-performance cyberpunk-themed personal portfolio web app featuring CRT screen effects, custom cursor, and dynamic component architecture.", 
       tags: ["HTML", "CSS", "JavaScript"],
-      image: "/portfolio.png",
+      image: "/portfolio.webp",
       github: "https://github.com/JerichoooB/portfolio1.0"
     },
     { 
       title: "School Management System", 
       desc: "Full-stack school management information system designed to handle student enrollment, records, and administrative database workflows.", 
       tags: ["React", "Node.js", "Tailwind CSS", "PostgreSQL"],
-      image: "/school-hub.png",
+      image: "/school-hub.webp",
       github: "https://github.com/JerichoooB/school-system",
       live: "https://schoolhub-ri.vercel.app/"
     },
@@ -153,7 +172,7 @@ export default function App() {
       title: "Recall — School Reviewer",
       desc: "A local-first study companion with spaced-repetition flashcards, PDF and PowerPoint quiz generation, and progress tracking. Study data stays in the browser with offline support.",
       tags: ["React", "Tailwind CSS", "IndexedDB", "PWA"],
-      image: "/school-reviewer.png",
+      image: "/school-reviewer.webp",
       github: "https://github.com/JerichoooB/SCHOOL-REVIEWER",
       live: "https://riri-recall.vercel.app/"
     },
@@ -161,7 +180,7 @@ export default function App() {
       title: "LifeOS — Personal Life",
       desc: "A personal workspace for tasks, diary entries, goals, habits, and budgeting, with calendar planning, local data storage, and offline PWA support.",
       tags: ["React", "Tailwind CSS", "Framer Motion", "PWA"],
-      image: "/personal-life.png",
+      image: "/personal-life.webp",
       github: "https://github.com/JerichoooB/MY-PERSONAL-LIFE-WESBSITE",
       live: "https://ririsos.vercel.app/"
     },
@@ -169,7 +188,7 @@ export default function App() {
       title: "SQL Database Tool", 
       desc: "Database query optimization and management scripts focused on relational schema design, secure querying, and data auditing.", 
       tags: ["HTML", "CSS", "SQL", "PostgreSQL", "Database"],
-      image: "/sql.png",
+      image: "/sql.webp",
       github: "https://github.com/JerichoooB/sql",
       live: "https://sql-navy-three.vercel.app/"
     },
@@ -177,14 +196,14 @@ export default function App() {
       title: "Digibag", 
       desc: "Digital inventory and bag management platform featuring user authentication, item categorization, and structured asset tracking.", 
       tags: ["HTML", "CSS", "PHP", "MySQL"],
-      image: "/digibag.png",
+      image: "/digibag.webp",
       github: "https://github.com/JerichoooB/DIGIBAG"
     },
     { 
       title: "Clover Clothing Shop",
       desc: "Fashion storefront with a responsive catalog, customer accounts, shopping bag, simulated checkout, and administrator tools for inventory and orders.",
       tags: ["React", "TailwindCSS", "Node.js", "PostgreSQL"],
-      image: "/clothing-shop.png",
+      image: "/clothing-shop.webp",
       github: "https://github.com/JerichoooB/CLOTHING-SHOP",
       live: "https://clovercloth.vercel.app/"
     },
@@ -192,7 +211,7 @@ export default function App() {
       title: "Brew Haven — Coffee Shop",
       desc: "A coffee shop storefront with a browsable menu, customer accounts, saved carts, pickup and dine-in ordering, and an admin dashboard for products and orders.",
       tags: ["React", "Tailwind CSS", "Express", "PostgreSQL"],
-      image: "/coffee-shop.png",
+      image: "/coffee-shop.webp",
       github: "https://github.com/JerichoooB/COFFEE-SHOP",
       live: "https://ririscoffeeshop.vercel.app/"
     },
@@ -200,7 +219,7 @@ export default function App() {
       title: "SkyCast — Weather App",
       desc: "A responsive weather dashboard with live conditions, hourly and seven-day forecasts, worldwide city search, favorite locations, and an interactive map.",
       tags: ["React", "Tailwind CSS", "Open-Meteo", "Leaflet"],
-      image: "/weather-app.png",
+      image: "/weather-app.webp",
       github: "https://github.com/JerichoooB/WEATHER-APP",
       live: "https://weatherapp-ri.vercel.app/"
     },
@@ -215,7 +234,7 @@ export default function App() {
       title: "Memory Game", 
       desc: "Interactive web-based memory matching game built with state management, move counters, and engaging UI feedback.", 
       tags: ["React", "JavaScript", "CSS"],
-      image: "/memorygame.png",
+      image: "/memorygame.webp",
       github: "https://github.com/JerichoooB/memorygame"
     }
   ];

@@ -125,7 +125,7 @@ export function HangingBadge() {
           <div className="badge-slot" aria-hidden="true" />
           <div className="badge-header"><span>RIRI<span>.DEV</span></span><Fingerprint size={23} /></div>
           <div className="badge-category">DEVELOPER ACCESS PASS <span>NO. 007</span></div>
-          <div className="badge-photo"><img src="/pfp.jpg" alt="Jericho Balayog" draggable="false" /><span>BUILD. LEARN. REPEAT.</span><div className="badge-photo-corner" /></div>
+          <div className="badge-photo"><img src="/pfp.webp" alt="Jericho Balayog" draggable="false" /><span>BUILD. LEARN. REPEAT.</span><div className="badge-photo-corner" /></div>
           <div className="badge-identity"><p>JERICHO BALAYOG</p><h3>Riri<span>.dev</span></h3><span>Full-stack developer / Security enthusiast</span></div>
           <div className="badge-divider" />
           <div className="badge-details"><div><span>DISCIPLINE</span><strong>Code & curiosity</strong></div><div className="badge-foil" aria-label="Decorative holographic seal"><ShieldCheck size={26} /></div></div>
