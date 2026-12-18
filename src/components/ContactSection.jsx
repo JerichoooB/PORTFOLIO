@@ -1,21 +1,36 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Send, MessageSquare, CheckCircle2, AlertCircle } from "lucide-react";
 import { FaFacebook, FaGithub } from "react-icons/fa";
 import "../styles/ContactSection.css";
 import { Reveal } from "./Reveal";
+import { Turnstile } from "./Turnstile";
+import DecryptedText from "./reactbits/DecryptedText";
+import SplitText from "./reactbits/SplitText";
 
 export const ContactSection = ({ contactRef }) => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const turnstileRef = useRef(null);
+
+  const resetCaptcha = () => {
+    setCaptchaToken("");
+    turnstileRef.current?.reset();
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!captchaToken) {
+      setError("Please complete the verification check before sending.");
+      return;
+    }
     setLoading(true);
     setError(null);
 
     const formData = new FormData(e.target);
+    formData.set("cf-turnstile-response", captchaToken);
     
     try {
       // Submit through the existing Formspree endpoint.
@@ -28,6 +43,7 @@ export const ContactSection = ({ contactRef }) => {
       });
 
       if (response.ok) {
+        setCaptchaToken("");
         setSubmitted(true);
         setLoading(false);
         setTimeout(() => setSubmitted(false), 5000);
@@ -35,16 +51,18 @@ export const ContactSection = ({ contactRef }) => {
         const data = await response.json();
         setError(data.error || "Failed to send message. Please try again.");
         setLoading(false);
+        resetCaptcha();
       }
     } catch {
       setError("Network error. Please check your connection.");
       setLoading(false);
+      resetCaptcha();
     }
   };
 
   return (
     <div ref={contactRef} className="contact-container flex flex-col justify-center">
-      <Reveal className="section-heading"><div><p className="section-kicker">03 / GET IN TOUCH</p><h2>Let’s build something thoughtful.</h2></div></Reveal>
+      <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="03 / GET IN TOUCH" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2><SplitText tag="span" text="Let’s build something thoughtful." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div></Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Info Column */}
@@ -136,11 +154,19 @@ export const ContactSection = ({ contactRef }) => {
                 />
               </div>
 
+              <Turnstile
+                ref={turnstileRef}
+                className="contact-turnstile"
+                onToken={(token) => { setCaptchaToken(token); setError(null); }}
+                onExpire={() => setCaptchaToken("")}
+                onError={() => { setCaptchaToken(""); setError("Verification couldn’t load. Please refresh the page and try again."); }}
+              />
+
               <motion.button 
                 whileHover={{ scale: 1.02 }} 
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                disabled={loading}
+                disabled={loading || !captchaToken}
                 className="shimmer-btn relative overflow-hidden flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-7 py-4 font-display text-base font-bold text-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all hover:shadow-[0_0_40px_rgba(0,240,255,0.7)] mt-2 cursor-none disabled:opacity-50"
               >
                 {loading ? "Sending..." : <>Send message <Send size={16} /></>}

@@ -4,6 +4,8 @@ import { ArrowUpRight, Play, Code2, Globe2, ShieldCheck } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { ProjectPlaygroundModal } from "./ProjectPlaygroundModal";
 import "../styles/ProjectsSection.css";
+import DecryptedText from "./reactbits/DecryptedText";
+import SplitText from "./reactbits/SplitText";
 
 function ProjectImage({ project }) {
   return <div className="project-browser"><div className="project-browser-bar"><span aria-hidden="true"><i /><i /><i /></span><span>{project.title === 'LifeOS — Personal Life' ? 'lifeos / personal workspace' : project.title === 'Clover Clothing Shop' ? 'clover / storefront' : project.title.toLowerCase()}</span><ArrowUpRight size={13} /></div><div className="project-image">{project.image ? <img src={project.image} alt={`${project.title} website preview`} loading="lazy" /> : <div className="project-cover"><ShieldCheck size={38} aria-hidden="true" /><strong>{project.title}</strong><span>CYBERSECURITY</span></div>}</div></div>;
@@ -15,7 +17,7 @@ export const ProjectsSection = ({ projectsRef, projects }) => {
   const others = projects.filter(project => project !== featured);
   return (
     <section ref={projectsRef} id="projects" className="projects-container" aria-labelledby="projects-heading">
-      <Reveal className="section-heading"><div><p className="section-kicker">02 / SELECTED WORK</p><h2 id="projects-heading">Ideas, made real.</h2></div><p>A few things I’ve built.<br />Each one, a new thing learned.</p></Reveal>
+      <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="02 / SELECTED WORK" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2 id="projects-heading"><SplitText tag="span" text="Ideas, made real." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div><p>A few things I’ve built.<br />Each one, a new thing learned.</p></Reveal>
       {featured && <Reveal as="article" className="featured-project" lift>
         <ProjectImage project={featured} />
         <div className="featured-project-copy"><p className="project-overline"><span /> FEATURED PROJECT</p><h3>LifeOS<span>Personal Life</span></h3><p>{featured.desc}</p><div className="project-tags">{featured.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="featured-details"><span>01 / PERSONAL WORKSPACE</span><p>Your life, a little more organized.</p></div><div className="flex flex-wrap items-center gap-x-5"><a className="project-source featured-source" href={featured.live} target="_blank" rel="noopener noreferrer"><Globe2 size={16} /> Visit LifeOS <ArrowUpRight size={17} /></a><a className="project-source mt-5" href={featured.github} target="_blank" rel="noopener noreferrer"><FaGithub size={16} /> Source code <ArrowUpRight size={17} /></a></div></div>

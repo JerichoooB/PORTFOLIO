@@ -7,7 +7,8 @@
 .contact-container a[href^="mailto:"]+div {padding:0;border:0;background:none;font:12px 'Outfit',Arial,sans-serif;color:#91a9a7;}
 .contact-container a[href^="mailto:"]+div svg {width:14px;}
 .contact-container .flex.items-center.gap-4.mt-2 {flex-wrap:wrap;}
-.contact-container .lg\:col-span-7 {background:#111b2599;border-color:#ffffff14;box-shadow:none;padding:34px;border-radius:14px;}
+.contact-container .lg\:col-span-7 {background:#111b2599;border-color:#ffffff14;box-shadow:none;padding:34px;border-radius:16px;}
+.contact-turnstile {min-height:65px;border-radius:7px;overflow:hidden;}
 .contact-container label {font:12px 'Outfit',Arial,sans-serif;color:#c1d0d7;text-transform:none;letter-spacing:0;}
 .contact-container input,.contact-container textarea {background:#0c141d99;border-color:#ffffff15;border-radius:7px;padding:14px;color:#e4eeed;font:14px 'Outfit',Arial,sans-serif;}
 .contact-container input::placeholder,.contact-container textarea::placeholder {color:#748795;}
