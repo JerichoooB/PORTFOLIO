@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
-const elements = { div: motion.div, article: motion.article };
+const elements = { div: motion.div, article: motion.article, li: motion.li };
 const ease = [0.22, 1, 0.36, 1];
 
 export function Reveal({ as = 'div', children, delay = 0, lift = false, ...props }) {

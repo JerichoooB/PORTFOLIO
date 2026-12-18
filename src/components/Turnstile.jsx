@@ -55,10 +55,10 @@ export const Turnstile = forwardRef(function Turnstile({ onToken, onExpire, onEr
           size: "flexible",
           callback: (token) => handlers.current.onToken?.(token),
           "expired-callback": () => handlers.current.onExpire?.(),
-          "error-callback": () => handlers.current.onError?.(),
+          "error-callback": (code) => handlers.current.onError?.(code),
         });
       })
-      .catch(() => handlers.current.onError?.());
+      .catch(() => handlers.current.onError?.("script-load"));
     return () => {
       cancelled = true;
       if (widgetRef.current !== null) window.turnstile?.remove(widgetRef.current);

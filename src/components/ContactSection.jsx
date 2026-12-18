@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, MessageSquare, CheckCircle2, AlertCircle } from "lucide-react";
+import { Mail, Send, MessageSquare, CheckCircle2, AlertCircle, FileText } from "lucide-react";
 import { FaFacebook, FaGithub } from "react-icons/fa";
 import "../styles/ContactSection.css";
 import { Reveal } from "./Reveal";
@@ -61,8 +61,8 @@ export const ContactSection = ({ contactRef }) => {
   };
 
   return (
-    <div ref={contactRef} className="contact-container flex flex-col justify-center">
-      <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="03 / GET IN TOUCH" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2><SplitText tag="span" text="Let’s build something thoughtful." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div></Reveal>
+    <div ref={contactRef} id="contact" className="contact-container flex flex-col justify-center">
+      <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="04 / GET IN TOUCH" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2><SplitText tag="span" text="Let’s build something thoughtful." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div></Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Info Column */}
@@ -90,6 +90,9 @@ export const ContactSection = ({ contactRef }) => {
                 </a>
                 <a href="https://github.com/JerichoooB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-mono text-xs text-slate-300 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl hover:text-cyan-400 hover:border-cyan-400 transition-colors cursor-none">
                   <FaGithub size={16} className="text-purple-400" /> GitHub
+                </a>
+                <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-mono text-xs text-slate-300 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl hover:text-cyan-400 hover:border-cyan-400 transition-colors cursor-none">
+                  <FileText size={16} className="text-cyan-400" /> CV
                 </a>
               </div>
             </div>
@@ -159,7 +162,7 @@ export const ContactSection = ({ contactRef }) => {
                 className="contact-turnstile"
                 onToken={(token) => { setCaptchaToken(token); setError(null); }}
                 onExpire={() => setCaptchaToken("")}
-                onError={() => { setCaptchaToken(""); setError("Verification couldn’t load. Please refresh the page and try again."); }}
+                onError={(code) => { setCaptchaToken(""); setError(`Verification couldn’t load${code ? ` (error ${code})` : ""}. Please refresh the page and try again.`); }}
               />
 
               <motion.button 

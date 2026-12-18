@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import { Terminal as TerminalIcon, Volume2, VolumeX, Menu, X, ArrowRight } from "lucide-react";
 import { FaReact, FaNodeJs, FaPython, FaPhp, FaJava } from "react-icons/fa";
@@ -11,11 +11,14 @@ import { AboutSection } from "./components/AboutSection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
-import { MatrixRain } from "./components/MatrixRain";
-import { TerminalModal } from "./components/TerminalModal";
+import { ExperienceSection } from "./components/ExperienceSection";
 import { playClickSfx, playHoverSfx, setMuted } from "./utils/soundEffects";
 
 import "./styles/App.css";
+
+// Loaded only when first used, to keep the initial download small.
+const MatrixRain = lazy(() => import("./components/MatrixRain").then((m) => ({ default: m.MatrixRain })));
+const TerminalModal = lazy(() => import("./components/TerminalModal").then((m) => ({ default: m.TerminalModal })));
 
 const INTRO_SEEN_KEY = "riri-intro-seen";
 
@@ -55,8 +58,24 @@ export default function App() {
 
   const homeRef = useRef(null);
   const aboutRef = useRef(null);
+  const experienceRef = useRef(null);
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
+  const [terminalLoaded, setTerminalLoaded] = useState(false);
+  if (terminalOpen && !terminalLoaded) setTerminalLoaded(true);
+
+  const goToSection = (id) => {
+    const refsById = { home: homeRef, about: aboutRef, experience: experienceRef, projects: projectsRef, contact: contactRef };
+    scrollToSection(refsById[id], id);
+  };
+
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
+  ];
 
   // Global key listener for '~' to open terminal
   useEffect(() => {
@@ -94,13 +113,35 @@ export default function App() {
       smoothScrollTo(offsetPosition);
     }
     setActiveSection(sectionName);
+    const hash = sectionName === "home" ? window.location.pathname : `#${sectionName}`;
+    window.history.replaceState(null, "", hash);
   };
+
+  // Jump to the section named in the URL (e.g. /#projects). Runs once the page content has mounted:
+  // on first render when the intro is skipped, or after the intro's exit animation finishes.
+  const jumpToHashSection = () => {
+    const id = window.location.hash.slice(1);
+    const target = { about: aboutRef, experience: experienceRef, projects: projectsRef, contact: contactRef }[id];
+    if (!target?.current) return;
+    const top = target.current.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    setActiveSection(id);
+  };
+
+  useEffect(() => {
+    if (loading) return;
+    const frame = requestAnimationFrame(jumpToHashSection);
+    return () => cancelAnimationFrame(frame);
+    // Only on mount: when the intro plays, onExitComplete below handles it instead.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY + 300;
 
       const aboutPos = aboutRef.current ? aboutRef.current.offsetTop : 500;
+      const experiencePos = experienceRef.current ? experienceRef.current.offsetTop : 900;
       const projectsPos = projectsRef.current ? projectsRef.current.offsetTop : 1200;
       const contactPos = contactRef.current ? contactRef.current.offsetTop : 2200;
 
@@ -108,6 +149,8 @@ export default function App() {
         setActiveSection("contact");
       } else if (scrollPos >= projectsPos) {
         setActiveSection("projects");
+      } else if (scrollPos >= experiencePos) {
+        setActiveSection("experience");
       } else if (scrollPos >= aboutPos) {
         setActiveSection("about");
       } else {
@@ -154,14 +197,16 @@ export default function App() {
 
   const projects = [
     { 
-      title: "Portfolio 1.0", 
-      desc: "High-performance cyberpunk-themed personal portfolio web app featuring CRT screen effects, custom cursor, and dynamic component architecture.", 
+      title: "Portfolio 1.0",
+      category: "Frontend", 
+      desc: "My first personal portfolio, a cyberpunk-themed site built with plain HTML, CSS and JavaScript, featuring CRT screen effects and a custom cursor.", 
       tags: ["HTML", "CSS", "JavaScript"],
       image: "/portfolio.webp",
       github: "https://github.com/JerichoooB/portfolio1.0"
     },
     { 
-      title: "School Management System", 
+      title: "School Management System",
+      category: "Full-stack", 
       desc: "Full-stack school management information system designed to handle student enrollment, records, and administrative database workflows.", 
       tags: ["React", "Node.js", "Tailwind CSS", "PostgreSQL"],
       image: "/school-hub.webp",
@@ -170,6 +215,7 @@ export default function App() {
     },
     {
       title: "Recall — School Reviewer",
+      category: "Frontend",
       desc: "A local-first study companion with spaced-repetition flashcards, PDF and PowerPoint quiz generation, and progress tracking. Study data stays in the browser with offline support.",
       tags: ["React", "Tailwind CSS", "IndexedDB", "PWA"],
       image: "/school-reviewer.webp",
@@ -178,6 +224,7 @@ export default function App() {
     },
     {
       title: "LifeOS — Personal Life",
+      category: "Frontend",
       desc: "A personal workspace for tasks, diary entries, goals, habits, and budgeting, with calendar planning, local data storage, and offline PWA support.",
       tags: ["React", "Tailwind CSS", "Framer Motion", "PWA"],
       image: "/personal-life.webp",
@@ -185,7 +232,8 @@ export default function App() {
       live: "https://ririsos.vercel.app/"
     },
     { 
-      title: "SQL Database Tool", 
+      title: "SQL Database Tool",
+      category: "Security & data", 
       desc: "Database query optimization and management scripts focused on relational schema design, secure querying, and data auditing.", 
       tags: ["HTML", "CSS", "SQL", "PostgreSQL", "Database"],
       image: "/sql.webp",
@@ -193,7 +241,8 @@ export default function App() {
       live: "https://sql-navy-three.vercel.app/"
     },
     { 
-      title: "Digibag", 
+      title: "Digibag",
+      category: "Full-stack", 
       desc: "Digital inventory and bag management platform featuring user authentication, item categorization, and structured asset tracking.", 
       tags: ["HTML", "CSS", "PHP", "MySQL"],
       image: "/digibag.webp",
@@ -201,6 +250,7 @@ export default function App() {
     },
     { 
       title: "Clover Clothing Shop",
+      category: "Full-stack",
       desc: "Fashion storefront with a responsive catalog, customer accounts, shopping bag, simulated checkout, and administrator tools for inventory and orders.",
       tags: ["React", "TailwindCSS", "Node.js", "PostgreSQL"],
       image: "/clothing-shop.webp",
@@ -209,6 +259,7 @@ export default function App() {
     },
     {
       title: "Brew Haven — Coffee Shop",
+      category: "Full-stack",
       desc: "A coffee shop storefront with a browsable menu, customer accounts, saved carts, pickup and dine-in ordering, and an admin dashboard for products and orders.",
       tags: ["React", "Tailwind CSS", "Express", "PostgreSQL"],
       image: "/coffee-shop.webp",
@@ -217,6 +268,7 @@ export default function App() {
     },
     {
       title: "SkyCast — Weather App",
+      category: "Frontend",
       desc: "A responsive weather dashboard with live conditions, hourly and seven-day forecasts, worldwide city search, favorite locations, and an interactive map.",
       tags: ["React", "Tailwind CSS", "Open-Meteo", "Leaflet"],
       image: "/weather-app.webp",
@@ -225,13 +277,15 @@ export default function App() {
     },
     {
       title: "Cyber Sec",
+      category: "Security & data",
       desc: "CyberVault, a cybersecurity learning hub with short lessons, a searchable threat library, a hands-on lab with phishing quizzes and cipher demos, and in-browser security tools like password generators and SHA-256 hashing.",
       tags: ["React", "Tailwind CSS", "Framer Motion", "React Router"],
       github: "https://github.com/JerichoooB/Cyber-Sec",
       live: "https://cyber-sec-eight.vercel.app/"
     },
     { 
-      title: "Memory Game", 
+      title: "Memory Game",
+      category: "Frontend", 
       desc: "Interactive web-based memory matching game built with state management, move counters, and engaging UI feedback.", 
       tags: ["React", "JavaScript", "CSS"],
       image: "/memorygame.webp",
@@ -247,21 +301,25 @@ export default function App() {
       <div className="fixed inset-0 z-50 pointer-events-none crt-overlay opacity-[0.04]" />
 
       {/* Matrix Code Rain Effect */}
-      {matrixActive && <MatrixRain />}
+      {matrixActive && <Suspense fallback={null}><MatrixRain /></Suspense>}
 
       <div className="site-ambient" aria-hidden="true" />
 
       <CustomCursor />
 
       {/* Terminal Modal */}
-      <TerminalModal 
-        isOpen={terminalOpen} 
-        onClose={() => setTerminalOpen(false)} 
-        scrollToSection={scrollToSection}
-        refs={{ aboutRef, projectsRef, contactRef }}
-      />
+      {terminalLoaded && (
+        <Suspense fallback={null}>
+          <TerminalModal
+            isOpen={terminalOpen}
+            onClose={() => setTerminalOpen(false)}
+            scrollToSection={scrollToSection}
+            refs={{ aboutRef, experienceRef, projectsRef, contactRef }}
+          />
+        </Suspense>
+      )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" onExitComplete={() => requestAnimationFrame(jumpToHashSection)}>
         {loading ? (
           <LoadingScreen key="preloader" progress={progress} onSkip={finishIntro} />
         ) : (
@@ -282,52 +340,24 @@ export default function App() {
                   <span className="font-display text-2xl font-black tracking-widest text-white">RIRI<span className="text-cyan-500">.DEV</span></span>
                 </motion.div>
 
-                <div className="hidden items-center gap-8 font-sans text-sm font-semibold tracking-wide md:flex">
-                  <button 
-                    onClick={() => scrollToSection(homeRef, "home")}
-                    onMouseEnter={playHoverSfx}
-                    className={`cursor-none transition-colors bg-transparent border-none p-0 font-semibold relative ${
-                      activeSection === "home" 
-                        ? "text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-cyan-400 after:shadow-[0_0_10px_rgba(0,240,255,0.8)] after:content-['']" 
-                        : "text-slate-400 hover:text-cyan-300"
-                    }`}
-                  >
-                    Home
-                  </button>
-                  <button 
-                    onClick={() => scrollToSection(aboutRef, "about")}
-                    onMouseEnter={playHoverSfx}
-                    className={`cursor-none transition-colors bg-transparent border-none p-0 font-semibold relative ${
-                      activeSection === "about" 
-                        ? "text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-cyan-400 after:shadow-[0_0_10px_rgba(0,240,255,0.8)] after:content-['']" 
-                        : "text-slate-400 hover:text-cyan-300"
-                    }`}
-                  >
-                    About
-                  </button>
-                  <button 
-                    onClick={() => scrollToSection(projectsRef, "projects")} 
-                    onMouseEnter={playHoverSfx}
-                    className={`cursor-none transition-colors text-left bg-transparent border-none p-0 font-semibold relative ${
-                      activeSection === "projects" 
-                        ? "text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-cyan-400 after:shadow-[0_0_10px_rgba(0,240,255,0.8)] after:content-['']" 
-                        : "text-slate-400 hover:text-cyan-300"
-                    }`}
-                  >
-                    Projects
-                  </button>
-                  <button 
-                    onClick={() => scrollToSection(contactRef, "contact")}
-                    onMouseEnter={playHoverSfx}
-                    className={`cursor-none transition-colors bg-transparent border-none p-0 font-semibold relative ${
-                      activeSection === "contact" 
-                        ? "text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-cyan-400 after:shadow-[0_0_10px_rgba(0,240,255,0.8)] after:content-['']" 
-                        : "text-slate-400 hover:text-cyan-300"
-                    }`}
-                  >
-                    Contact
-                  </button>
-                </div>
+                <nav className="hidden items-center gap-8 font-sans text-sm font-semibold tracking-wide md:flex" aria-label="Main navigation">
+                  {navItems.map(({ id, label }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      onClick={(event) => { event.preventDefault(); goToSection(id); }}
+                      onMouseEnter={playHoverSfx}
+                      aria-current={activeSection === id ? "page" : undefined}
+                      className={`cursor-none transition-colors font-semibold relative ${
+                        activeSection === id
+                          ? "text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-cyan-400 after:shadow-[0_0_10px_rgba(0,240,255,0.8)] after:content-['']"
+                          : "text-slate-400 hover:text-cyan-300"
+                      }`}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </nav>
 
                 <div className="header-actions flex items-center gap-3">
                   <div className="desktop-matrix-toggle"><MatrixRainToggle active={matrixActive} onToggle={() => { playClickSfx(); setMatrixActive(value => !value); }} /></div>
@@ -366,7 +396,7 @@ export default function App() {
               </div>
               <AnimatePresence initial={false}>
               {mobileMenuOpen && <motion.nav initial={reducedMotion ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }} id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation" onKeyDown={event => { if (event.key === 'Escape') { setMobileMenuOpen(false); mobileMenuButton.current?.focus(); } }}>
-                {[["home",homeRef],["about",aboutRef],["projects",projectsRef],["contact",contactRef]].map(([name,ref],index) => <button key={name} aria-current={activeSection === name ? 'page' : undefined} onClick={() => { scrollToSection(ref,name); mobileMenuButton.current?.focus(); }}><span>0{index+1}</span>{name}<ArrowRight size={17} /></button>)}
+                {navItems.map(({ id },index) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'page' : undefined} onClick={event => { event.preventDefault(); goToSection(id); mobileMenuButton.current?.focus(); }}><span>0{index+1}</span>{id}<ArrowRight size={17} /></a>)}
                 <div className="mobile-effects"><span>Background effect</span><MatrixRainToggle active={matrixActive} onToggle={() => { playClickSfx(); setMatrixActive(value => !value); }} /></div>
                 <p>CODE. CURIOSITY. A LITTLE PERSONALITY.</p>
               </motion.nav>}
@@ -388,6 +418,8 @@ export default function App() {
 
               {/* About Section Component (2nd) */}
               <AboutSection aboutRef={aboutRef} />
+
+              <ExperienceSection experienceRef={experienceRef} />
 
               {/* Projects Section Component (3rd) */}
               <ProjectsSection projectsRef={projectsRef} projects={projects} />

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowDown, Terminal, ShieldCheck, Code2 } from "lucide-react";
+import { ArrowRight, ArrowDown, Terminal, ShieldCheck, Code2, FileText } from "lucide-react";
 import "../styles/HeroSection.css";
 import DecryptedText from "./reactbits/DecryptedText";
 import Magnet from "./reactbits/Magnet";
@@ -16,6 +16,7 @@ export function HeroSection({ skills, onProjects, onContact, onTerminal }) {
         <div className="hero-actions">
           <Magnet padding={50} magnetStrength={5}><button className="hero-primary" onClick={onProjects}>Explore my work <ArrowRight size={18} /></button></Magnet>
           <Magnet padding={50} magnetStrength={5}><button className="hero-secondary" onClick={onContact}>Let’s talk <ArrowRight size={17} /></button></Magnet>
+          <a className="hero-cv" href="/cv.pdf" target="_blank" rel="noopener noreferrer"><FileText size={16} /> View my CV</a>
         </div>
         <div className="hero-stack"><span className="hero-stack-label">MY TOOLKIT</span><div>{skills.map(skill => <span className="hero-tech" key={skill.name}>{skill.icon}{skill.name}</span>)}</div></div>
       </motion.div>
@@ -32,7 +33,7 @@ export function HeroSection({ skills, onProjects, onContact, onTerminal }) {
         <div className="hero-security"><span className="hero-security-icon"><ShieldCheck size={22} /></span><div><strong>Built with intention.</strong><span>From the interface to the database.</span></div></div>
         <span className="hero-coordinate" aria-hidden="true">&lt; ideas /&gt; → &lt; reality /&gt;</span>
       </motion.div>
-      <button className="hero-scroll" onClick={onProjects}><ArrowDown size={15} /> SCROLL TO EXPLORE <span>01 / SELECTED WORK</span></button>
+      <button className="hero-scroll" onClick={onProjects}><ArrowDown size={15} /> SCROLL TO EXPLORE <span>03 / SELECTED WORK</span></button>
     </section>
   );
 }
