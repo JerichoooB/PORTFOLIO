@@ -15,7 +15,7 @@ export const AboutSection = ({ aboutRef }) => {
   ];
 
   return (
-    <div ref={aboutRef} className="about-container flex flex-col justify-center">
+    <div ref={aboutRef} id="about" className="about-container flex flex-col justify-center">
       <Reveal className="section-heading"><div><p className="section-kicker"><DecryptedText text="01 / A LITTLE ABOUT ME" animateOn="view" sequential speed={40} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/" encryptedClassName="text-cyan-600" /></p><h2><SplitText tag="span" text="The person behind the code." textAlign="left" splitType="chars" delay={22} duration={0.9} /></h2></div><p>Developer by practice.<br />Curious by nature.</p></Reveal>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">

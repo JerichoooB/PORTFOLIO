@@ -1,8 +1,12 @@
-
 /* ExperienceSection Specific Styles */
-.experience-container {
-  position: relative;
-  z-index: 25;
-  padding-top: 80px;
-  padding-bottom: 80px;
-}
+.experience-container {position:relative;z-index:25;padding:70px 0 55px;scroll-margin-top:100px;}
+.experience-list {display:grid;gap:16px;list-style:none;margin:0;padding:0;}
+.experience-item {display:flex;gap:20px;padding:26px 28px;border-radius:16px;border:1px solid #ffffff14;background:#111b2599;}
+.experience-icon {display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff1a;background:#ffffff08;color:#99e4cc;}
+.experience-body {flex:1;min-width:0;}
+.experience-top {display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px;}
+.experience-item h3 {font:500 21px/1.3 'Space Grotesk',Arial,sans-serif;color:#edf4f3;letter-spacing:-.4px;}
+.experience-org {display:block;margin-top:3px;font:11px 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:#9adbc7;}
+.experience-period {flex-shrink:0;padding:5px 12px;border-radius:999px;border:1px solid #ffffff1a;background:#ffffff08;font:11px 'JetBrains Mono',monospace;color:#c1d0d7;}
+.experience-item p {font:15px/1.8 'Outfit',Arial,sans-serif;color:#a7b7c2;}
+@media(max-width:600px) {.experience-container {padding:45px 0 35px;}.experience-item {flex-direction:column;gap:14px;padding:22px;}.experience-top {flex-direction:column;gap:8px;}}

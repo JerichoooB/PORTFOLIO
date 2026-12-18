@@ -23,3 +23,12 @@
 .project-source:hover>svg:last-child,.project-source:focus-visible>svg:last-child {transform:translate(2px,-2px);}
 @media(hover:none) {.project-card:hover .project-image img,.featured-project:hover .project-image img {transform:none;}}
 @media(prefers-reduced-motion:reduce) {.project-card,.featured-project,.project-image img,.project-source,.project-demo,.project-source>svg:last-child {transition:none;}.project-source:hover>svg:last-child,.project-source:focus-visible>svg:last-child {transform:none;}}
+.project-filters {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-10px 0 28px;}
+.project-filters button {display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff1a;background:#ffffff05;font:500 13px 'Outfit',Arial,sans-serif;color:#a7b7c2;transition:color .2s,border-color .2s,background .2s;}
+.project-filters button span {font:10px 'JetBrains Mono',monospace;color:#6d8a91;}
+.project-filters button:hover {color:#e2ecec;border-color:#ffffff33;}
+.project-filters button[aria-pressed="true"] {color:#0c211d;background:#9fe9d2;border-color:#9fe9d2;}
+.project-filters button[aria-pressed="true"] span {color:#2b5c50;}
+.project-filters button:focus-visible {outline:2px solid #99edd6;outline-offset:2px;}
+.project-filter-count {margin-left:auto;font:10px 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:#6d8a91;}
+@media(max-width:600px) {.project-filters {margin-top:-4px;}.project-filter-count {width:100%;margin:6px 0 0;}}
