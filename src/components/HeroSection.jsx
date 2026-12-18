@@ -16,7 +16,7 @@ export function HeroSection({ skills, onProjects, onContact, onTerminal }) {
         <div className="hero-actions">
           <Magnet padding={50} magnetStrength={5}><button className="hero-primary" onClick={onProjects}>Explore my work <ArrowRight size={18} /></button></Magnet>
           <Magnet padding={50} magnetStrength={5}><button className="hero-secondary" onClick={onContact}>Let’s talk <ArrowRight size={17} /></button></Magnet>
-          <a className="hero-cv" href="/cv.pdf" target="_blank" rel="noopener noreferrer"><FileText size={16} /> View my CV</a>
+          <Magnet padding={50} magnetStrength={5}><a className="hero-cv" href="/cv.pdf" target="_blank" rel="noopener noreferrer"><FileText size={16} /> View my CV</a></Magnet>
         </div>
         <div className="hero-stack"><span className="hero-stack-label">MY TOOLKIT</span><div>{skills.map(skill => <span className="hero-tech" key={skill.name}>{skill.icon}{skill.name}</span>)}</div></div>
       </motion.div>
