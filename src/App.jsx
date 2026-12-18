@@ -137,7 +137,7 @@ export default function App() {
     { 
       title: "Portfolio 1.0", 
       desc: "High-performance cyberpunk-themed personal portfolio web app featuring CRT screen effects, custom cursor, and dynamic component architecture.", 
-      tags: ["React", "TailwindCSS", "Framer Motion"],
+      tags: ["HTML", "CSS", "JavaScript"],
       image: "/portfolio.png",
       github: "https://github.com/JerichoooB/portfolio1.0"
     },
@@ -206,8 +206,8 @@ export default function App() {
     },
     {
       title: "Cyber Sec",
-      desc: "Explore my cybersecurity web project.",
-      tags: [],
+      desc: "CyberVault, a cybersecurity learning hub with short lessons, a searchable threat library, a hands-on lab with phishing quizzes and cipher demos, and in-browser security tools like password generators and SHA-256 hashing.",
+      tags: ["React", "Tailwind CSS", "Framer Motion", "React Router"],
       github: "https://github.com/JerichoooB/Cyber-Sec",
       live: "https://cyber-sec-eight.vercel.app/"
     },
