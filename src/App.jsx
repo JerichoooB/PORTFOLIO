@@ -353,7 +353,7 @@ export default function App() {
               <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-4 md:py-5">
                 <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                    <img src="/logo.png" alt="Logo" className="w-6 h-6 object-contain" />
+                    <img src="/logo.svg" alt="" className="w-6 h-6" />
                   </div>
                   <span className="font-display text-2xl font-black tracking-widest text-white">RIRI<span className="text-cyan-500">.DEV</span></span>
                 </motion.div>
