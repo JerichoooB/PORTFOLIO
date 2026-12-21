@@ -196,6 +196,24 @@ export default function App() {
   ];
 
   const projects = [
+    {
+      title: "Tidal — Ocean Descent",
+      category: "Frontend",
+      desc: "A scroll-driven story that dives 11 km from the sunlit surface to the floor of the Mariana Trench, with hand-drawn animated SVG sea creatures, a WebGL water surface, a live depth gauge, a torch mode with hidden animals, and a generated soundscape.",
+      tags: ["React", "GSAP", "Lenis", "WebGL"],
+      image: "/tidal.webp",
+      github: "https://github.com/JerichoooB/AWWWARDS",
+      live: "https://tidal-ocean.vercel.app/"
+    },
+    {
+      title: "The Solar System — 3D",
+      category: "Frontend",
+      desc: "An interactive 3D solar system using real planet imagery. All eight planets orbit the Sun, the camera flies to each one with key facts, and the scene includes 22 major moons, the asteroid belt and a glowing Sun.",
+      tags: ["React", "Three.js", "React Three Fiber", "Vite"],
+      image: "/solar-system.webp",
+      github: "https://github.com/JerichoooB/SOLAR-SYSTEM",
+      live: "https://solar-system-lake-mu.vercel.app/"
+    },
     { 
       title: "Portfolio 1.0",
       category: "Frontend", 
