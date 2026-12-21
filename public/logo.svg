@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RIRI.DEV">
+  <defs>
+    <linearGradient id="edge" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b2edda"/>
+      <stop offset="0.55" stop-color="#75bca7"/>
+      <stop offset="1" stop-color="#b5a4cf"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4.5 54 12.5V30c0 13.6-9.3 23.6-22 29.5C19.3 53.6 10 43.6 10 30V12.5Z" fill="#0d1a1f" stroke="url(#edge)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M23 43V19.5h8.5a7.25 7.25 0 0 1 0 14.5H23M30.5 34l7.5 9" fill="none" stroke="#b2edda" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43.5" cy="42.5" r="2.75" fill="#b5a4cf"/>
+</svg>
