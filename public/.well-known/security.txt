@@ -1,0 +1,6 @@
+# Found a security issue on this site? Thank you for reporting it.
+# Please email the details and give me a chance to fix it before sharing them publicly.
+Contact: mailto:jerichobalayog2@gmail.com
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://riris-portfolio.vercel.app/.well-known/security.txt

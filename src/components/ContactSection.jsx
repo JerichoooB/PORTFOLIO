@@ -111,6 +111,8 @@ export const ContactSection = ({ contactRef }) => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {/* Honeypot: hidden from people, but bots that fill every field get their message discarded by Formspree. */}
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
               {error && (
                 <div className="flex items-center gap-2 font-mono text-xs text-red-400 bg-red-500/10 border border-red-500/30 p-3 rounded-xl">
                   <AlertCircle size={16} />
@@ -126,6 +128,7 @@ export const ContactSection = ({ contactRef }) => {
                     id="contact-name"
                     autoComplete="name"
                     name="name"
+                    maxLength={100}
                     type="text" 
                     placeholder="Enter your name" 
                     className="rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-white font-sans placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none transition-colors"
@@ -138,6 +141,7 @@ export const ContactSection = ({ contactRef }) => {
                     id="contact-email"
                     autoComplete="email"
                     name="email"
+                    maxLength={254}
                     type="email" 
                     placeholder="you@gmail.com" 
                     className="rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-white font-sans placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none transition-colors"
@@ -151,6 +155,8 @@ export const ContactSection = ({ contactRef }) => {
                   required
                   id="contact-message"
                   name="message"
+                  minLength={10}
+                  maxLength={5000}
                   rows={4} 
                   placeholder="Type your message here..." 
                   className="rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-white font-sans placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none transition-colors resize-none"
