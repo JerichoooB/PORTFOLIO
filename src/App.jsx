@@ -214,6 +214,24 @@ export default function App() {
       github: "https://github.com/JerichoooB/SOLAR-SYSTEM",
       live: "https://solar-system-lake-mu.vercel.app/"
     },
+    {
+      title: "Coca-Cola 3D Can — Concept Ad",
+      category: "Frontend",
+      desc: "A fan-made, full-screen 3D ad: a floating can with condensation, ice and fizz that spins into seven flavors, with nutrition and tasting notes, food pairings, shareable flavor links and drag or phone-tilt controls.",
+      tags: ["React", "Three.js", "React Three Fiber", "Vite"],
+      image: "/coke.webp",
+      github: "https://github.com/JerichoooB/COKE",
+      live: "https://coke-3d-ad.vercel.app/"
+    },
+    {
+      title: "Nike By You — 3D Sneaker Configurator",
+      category: "Frontend",
+      desc: "A fan-made concept configurator for three sneakers: colour every part in 3D, pick materials, print heel-tab text, use undo and redo, and share the design as a link or a saved image.",
+      tags: ["React", "Three.js", "React Three Fiber", "Drei"],
+      image: "/sneaker.webp",
+      github: "https://github.com/JerichoooB/SNEAKER",
+      live: "https://nike-by-you-concept.vercel.app/"
+    },
     { 
       title: "Portfolio 1.0",
       category: "Frontend", 
