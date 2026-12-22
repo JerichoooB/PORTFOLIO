@@ -232,6 +232,15 @@ export default function App() {
       github: "https://github.com/JerichoooB/SNEAKER",
       live: "https://nike-by-you-concept.vercel.app/"
     },
+    {
+      title: "McLaren in 3D — Concept Showcase",
+      category: "Frontend",
+      desc: "A fan-made 3D showcase of eight McLarens, from the F1 to the Artura, with studio and night scenes, a camera tour including the cockpit, animated specs, scroll stories, and links that reopen the exact shot.",
+      tags: ["React", "Three.js", "React Three Fiber", "Vite"],
+      image: "/mclaren.webp",
+      github: "https://github.com/JerichoooB/CARS",
+      live: "https://mclaren-3d-concept.vercel.app/"
+    },
     { 
       title: "Portfolio 1.0",
       category: "Frontend", 
